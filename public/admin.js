@@ -5,6 +5,16 @@ const labels = { signed: '署名上墙', anonymous: '匿名上墙', private: '�
 const photoStatus = (p) => (p.hidden ? '已隐藏' : labels[p.visibility])
 const frames = { christmas: '圣诞松林', newyear: '跨年烟花', momo: '雪团' }
 
+function groupRows(rows, keyFor) {
+  const groups = Object.create(null)
+  for (const row of rows) {
+    const key = keyFor(row)
+    if (!groups[key]) groups[key] = []
+    groups[key].push(row)
+  }
+  return groups
+}
+
 let snapshot
 let tab = 'people'
 let visible = []
@@ -197,7 +207,7 @@ function setOptions(id, values) {
   el.value = values.includes(old) ? old : ''
 }
 function inventory() {
-  const categories = Object.groupBy(snapshot.boxes, (b) => b.name)
+  const categories = groupRows(snapshot.boxes, (b) => b.name)
   setOptions(
     'office',
     [...new Set(snapshot.people.map((p) => p.office || '待核对'))].sort((a, b) => a.localeCompare(b, 'zh')),
@@ -262,7 +272,7 @@ function show() {
   })
   const pending = extended() ? [] : pendingList()
   const coats = pending.filter((row) => row.requiresSize)
-  const breakdown = Object.entries(Object.groupBy(coats, sizeLabel))
+  const breakdown = Object.entries(groupRows(coats, sizeLabel))
     .sort(([a], [b]) => a.localeCompare(b, 'zh', { numeric: true }))
     .map(([size, items]) => size + ' × ' + items.length)
   $('shipping').disabled = !pending.length
@@ -270,7 +280,7 @@ function show() {
     ? '待寄 ' +
       pending.length +
       ' 份　·　' +
-      Object.entries(Object.groupBy(pending, (r) => r.office || '待核对'))
+      Object.entries(groupRows(pending, (r) => r.office || '待核对'))
         .map(([office, list]) => office + ' ' + list.length)
         .join('　')
     : ''
@@ -350,6 +360,7 @@ async function load() {
     summary()
     show()
   } catch {
+    snapshot = undefined
     $('sync').textContent = '连接中断，正在重试'
     $('sync').className = ''
   }
@@ -433,7 +444,7 @@ $('account').onclick = () => snapshot && account(snapshot.owner)
 function csvField(value) {
   let field = String(value ?? '')
   if (/^\s*[=+@-]/.test(field)) field = "'" + field
-  return '"' + field.replaceAll('"', '""') + '"'
+  return '"' + field.replace(/"/g, '""') + '"'
 }
 $('export').onclick = () => {
   if (!visible.length) return
@@ -481,9 +492,9 @@ $('shipping').onclick = () => {
       '待发放',
     ])
   rows.push([], ['按地点备货', '实物名称', '外套尺码', '数量'])
-  for (const [office, group] of Object.entries(Object.groupBy(list, (p) => p.office || '待核对')))
-    for (const [prize, items] of Object.entries(Object.groupBy(group, (p) => p.prize)))
-      for (const [size, groupBySize] of Object.entries(Object.groupBy(items, sizeLabel)))
+  for (const [office, group] of Object.entries(groupRows(list, (p) => p.office || '待核对')))
+    for (const [prize, items] of Object.entries(groupRows(group, (p) => p.prize)))
+      for (const [size, groupBySize] of Object.entries(groupRows(items, sizeLabel)))
         rows.push([office, prize, size, groupBySize.length])
   download(rows, '待寄清单-' + ($('office').value || '全部地点'))
 }
@@ -496,7 +507,7 @@ function download(rows, title) {
   setTimeout(() => URL.revokeObjectURL(link.href), 5000)
 }
 const initialTab = new URLSearchParams(location.search).get('tab')
-selectTab(Object.hasOwn(titles, initialTab) ? initialTab : 'people')
+selectTab(Object.prototype.hasOwnProperty.call(titles, initialTab) ? initialTab : 'people')
 load()
 setInterval(() => {
   if (!document.hidden && !$('dialog').open) load()
