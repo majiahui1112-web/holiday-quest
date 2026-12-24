@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>双旦奇遇记 · 雪夜小镇</title>
+    <link rel="icon" href="art/snowpal.webp" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="tasks.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="preload" href="art/town.webp" as="image" />
+    <link rel="preload" href="art/snowpal-walk.webp" as="image" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'">
+    <link rel="stylesheet" href="demo.css">
+  </head>
+  <body><nav class="demo-bar" aria-label="演示导航"><span>在线试玩 · 虚拟数据</span><a href="./admin.html">演示后台</a><button id="resetDemo" type="button">重新开始</button></nav>
+    <main id="game" aria-label="雪夜小镇">
+      <div id="world">
+        <img
+          class="terrain"
+          src="art/town.webp"
+          alt="烟花下的白雪小镇，中央的圣诞树亮起了灯"
+          draggable="false"
+        />
+        <div id="landmarks"></div>
+        <div id="boxes"></div>
+        <div id="destination" hidden></div>
+        <div id="hero">
+          <div class="pointer"></div>
+          <div id="mascot" role="img" aria-label="戴红围巾的雪团"></div>
+        </div>
+      </div>
+      <div class="shade"></div>
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <img class="logo" src="art/title.webp" alt="双旦奇遇记" draggable="false" />
+      <aside class="utilities">
+        
+        <button id="help" class="utility" aria-label="玩法说明" title="玩法说明">
+          <span data-icon="help"></span>
+        </button>
+      </aside>
+      <button id="profile" aria-label="账号管理">
+        <span class="portrait"><img src="art/snowpal.webp" alt="" /></span>
+        <span class="identity">
+          <span class="user"><b id="username"></b><span data-icon="swap" data-size="15"></span></span>
+          <span class="keys"><img src="art/key.webp" alt="" /> 金钥匙 <b id="count"></b></span>
+        </span>
+      </button>
+      <div id="tip">
+        <span data-icon="pointer" data-size="18"></span><span id="guidance">点击地名，集齐 5 枚印记</span>
+      </div>
+      <div class="shortcuts">
+        <button id="map"><img src="art/map.webp" alt="" /><b>小镇地图</b><span id="progress"></span></button>
+        <button id="mine"><img src="art/red.webp" alt="" /><b>我的礼物</b></button>
+      </div>
+    </main>
+    <div id="toast" role="status"></div>
+    <dialog id="dialog"></dialog>
+    <script type="module" src="game.js"></script>
+  <script type="module" src="navigation.js"></script>
+  </body>
+</html>

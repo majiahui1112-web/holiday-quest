@@ -1,0 +1,29 @@
+.demo-bar {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  top: max(10px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 94vw;
+  color: #fff5dc;
+  background: #182f58eb;
+  border: 1px solid #ffe9ba66;
+  border-radius: 18px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  font-size: clamp(11px, 2.8vw, 13px);
+}
+.demo-bar a, .demo-bar button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  margin: 0;
+  padding: 4px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+body.demo-admin .demo-bar { position: sticky; left: auto; transform: none; width: max-content; margin: 6px auto; }
