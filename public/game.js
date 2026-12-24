@@ -152,7 +152,7 @@ function myGift(justOpened = false, editing = false) {
     const description = gift.issued ? '已发放 · ' + formatTime(gift.issued) : '待发放 · 请留意领取或寄送通知'
     modal(
       `<div class="kicker">✦　2027 新年好礼　✦</div>
-      <div class="reward-art">${showArt(gift.artwork)}${art('cat', 'gift-cat')}</div>
+      <div class="reward-art">${showArt(gift.artwork)}${art('snowpal', 'gift-cat')}</div>
       <h2>${gift.name}</h2>
       <div class="gift-caption">${escapeHTML(gift.prize)}　·　${number(gift.box)}</div>
       ${sizePanel(gift, editing)}
@@ -193,7 +193,7 @@ function choose(boxId) {
     if (!ok || !state.reward) return
     if (!reduced) {
       modal(
-        `<div class="opening">${art('cat', 'watch')}${art('key', 'flying')}${parcel(box.id, 'lid')}${parcel(box.id, 'base')}</div>
+        `<div class="opening">${art('snowpal', 'watch')}${art('key', 'flying')}${parcel(box.id, 'lid')}${parcel(box.id, 'base')}</div>
       <h2>新年好运，开箱！</h2><button class="text-link" id="skip">跳过动画</button>`,
         '打开礼物',
         'unboxing',
@@ -293,7 +293,7 @@ function completed(i, isNew) {
       return
     }
     modal(
-      showArt('cat') +
+      showArt('snowpal') +
         '<div class="kicker">时光照相馆 · 印记 ' +
         n +
         ' / 5</div>' +
@@ -320,7 +320,7 @@ function completed(i, isNew) {
     '带着这份回忆，向 2027 年出发。',
     '冰晶湖挑战成功，获得湖畔印记。',
   ]
-  const preview = i === 3 ? ticket() : showArt(i === 4 ? 'cat' : 'map')
+  const preview = i === 3 ? ticket() : showArt(i === 4 ? 'snowpal' : 'map')
   modal(
     preview +
       `<div class="kicker">${places[i].name} · 印记 ${n} / 5</div>` +

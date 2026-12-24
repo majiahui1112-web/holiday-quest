@@ -2,6 +2,12 @@
 
 一个圣诞和元旦主题的互动活动网站。玩家在雪夜小镇完成五个任务，集齐印记后打开礼盒。管理后台支持查看进度、筛选中奖记录、登记发放和导出数据。
 
+## 在线演示
+
+[立即试玩双旦奇遇记](https://majiahui1112-web.github.io/holiday-quest/) · [体验演示后台](https://majiahui1112-web.github.io/holiday-quest/admin.html)
+
+打开即可游玩。演示使用虚拟玩家、示例照片和虚拟奖品。试玩进度、填写内容和后台操作只保存在当前浏览器，可点击「重新开始」清除。
+
 ## 本地运行
 
 需要 Node.js 22.13 或更新版本。项目使用原生 JavaScript 和 SQLite，无需安装 npm 依赖。
@@ -15,6 +21,10 @@ node server.mjs
 
 - [玩家入口](http://127.0.0.1:4177/)
 - [管理后台](http://127.0.0.1:4177/admin)
+
+## 构建静态演示
+
+使用 `node demo/build.mjs` 生成 `demo-dist/`。输出目录须尚未创建，可用 `node demo/build.mjs <新目录>` 指定。通过静态 HTTP 服务预览生成目录，或将生成内容发布到 GitHub Pages。正式服务器和 SQLite 无需参与构建。
 
 ## 用于自己的活动
 

@@ -12,7 +12,7 @@ addEventListener('pageshow', (e) => {
 })
 export function account(name) {
   modal(
-    `${art('cat', 'account-cat')}<h2>${escapeHTML(name)}</h2><p>当前登录账号</p><button class="primary" id="editPassword">修改密码</button>
+    `${art('snowpal', 'account-cat')}<h2>${escapeHTML(name)}</h2><p>当前登录账号</p><button class="primary" id="editPassword">修改密码</button>
  <button class="secondary" id="logout">退出登录</button>`,
     '账号管理',
   )

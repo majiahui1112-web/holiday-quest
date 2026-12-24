@@ -11,7 +11,7 @@ export async function giftCard({ player, reward }, back) {
   const dest = $('cardOutput')
   try {
     const [town, cat, gift] = await Promise.all(
-      ['town', 'cat', reward.artwork].map(async (name) => {
+      ['town', 'snowpal', reward.artwork].map(async (name) => {
         const img = new Image()
         img.src = 'art/' + name + '.webp'
         await img.decode()
