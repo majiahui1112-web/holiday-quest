@@ -1,0 +1,194 @@
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #172e60;
+  color: #60351e;
+}
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+body::before {
+  background:
+    linear-gradient(120deg, #0d234120 35%, #13113e78),
+    url(art/town.webp) center/cover;
+}
+body::after {
+  background:
+    radial-gradient(circle, white 1px, transparent 2px) 0 0/153px 153px,
+    radial-gradient(circle, white 1px, transparent 2px) 0 0/83px 83px;
+  opacity: 0.55;
+  animation: fall 17s linear infinite;
+}
+@keyframes fall {
+  to {
+    background-position:
+      30px 306px,
+      0 249px;
+  }
+}
+main {
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr min(425px, 43vw);
+  gap: 8vw;
+  width: min(1120px, 89vw);
+  padding: 40px 0;
+}
+.scene {
+  height: clamp(460px, 79vh, 800px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.wordmark {
+  width: 100%;
+  max-width: 540px;
+  filter: drop-shadow(0 6px 7px #3f152558);
+}
+.momo {
+  width: clamp(126px, 25vh, 260px);
+  filter: drop-shadow(0 9px 5px #1a103748);
+  transform: rotate(-6deg);
+}
+.sign {
+  position: relative;
+  background: radial-gradient(ellipse at top, #fff6db, #fff9ef 70%);
+  border: 3px solid white;
+  box-shadow:
+    0 15px 70px #10163b70,
+    inset 0 0 0 2px #f1cc89;
+  border-radius: 30px;
+  padding: 37px 34px 27px;
+  text-align: center;
+}
+.year {
+  font: 750 13px/1.4 system-ui;
+  color: #b36422;
+  letter-spacing: 0.1em;
+}
+h1 {
+  font-size: 27px;
+  margin: 10px 0 6px;
+  font-weight: 850;
+  color: #713622;
+}
+p,
+.foot {
+  font-size: 14px;
+  color: #855d45;
+  line-height: 1.65;
+}
+form {
+  text-align: left;
+  margin-top: 24px;
+}
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-size: 14px;
+  font-weight: 700;
+}
+input {
+  height: 50px;
+  width: 100%;
+  padding: 0 15px;
+  border: 1.5px solid #ecd3ad;
+  border-radius: 13px;
+  background: #fff;
+  outline-color: #eb9047;
+  font-size: 16px;
+}
+input::placeholder {
+  color: #a89888;
+}
+.secret {
+  position: relative;
+}
+#password {
+  padding-right: 52px;
+}
+#see {
+  height: 100%;
+  width: 48px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: #967057;
+}
+#see[aria-pressed='true'] #slash {
+  display: none;
+}
+.foot {
+  margin-top: 22px;
+  font-size: 12px;
+}
+.foot a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 780px) {
+  main {
+    display: block;
+    width: min(420px, 91vw);
+    padding: 24px 0;
+  }
+  .scene {
+    height: auto;
+    margin: 0 auto 16px;
+    width: 86%;
+  }
+  .wordmark {
+    width: 90%;
+  }
+  .momo {
+    position: absolute;
+    width: 76px;
+    bottom: -78px;
+    left: -12px;
+    z-index: 2;
+    transform: rotate(-12deg);
+  }
+  .sign {
+    padding: 32px 22px 21px;
+  }
+  h1 {
+    font-size: 23px;
+    margin-top: 14px;
+  }
+  form {
+    margin-top: 19px;
+  }
+  p {
+    font-size: 13px;
+  }
+}
+@media (max-height: 610px) {
+  .scene {
+    height: auto;
+  }
+  .momo {
+    display: none;
+  }
+  .sign {
+    padding-block: 20px;
+  }
+  main {
+    padding-block: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>活动管理后台 · 双旦奇遇记</title>
+    <link rel="icon" href="art/snowpal.webp" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <img src="art/title.webp" alt="双旦奇遇记" />
+        <h1>活动管理后台</h1>
+        <button id="account" class="btn">账号管理</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="overview">
+        <div class="banner">
+          <h2>活动概览</h2>
+          <span id="sync" role="status">正在连接</span>
+        </div>
+        <div id="stats"></div>
+        <img class="cat" src="art/snowpal.webp" alt="" />
+      </section>
+      <section class="records">
+        <nav id="tabs" aria-label="数据分类">
+          <button data-tab="people" class="selected">玩家明细 <span></span></button>
+          <button data-tab="boxes">奖品管理 <span></span></button>
+          <button data-tab="wishes">新年心愿 <span></span></button>
+          <button data-tab="memories">年度回忆 <span></span></button>
+          <button data-tab="photos">年度照片 <span></span></button>
+          <button data-tab="tasks">任务进度 <span></span></button>
+          <button data-tab="quizzes">答题记录 <span></span></button>
+        </nav>
+        <section id="inventory" hidden aria-label="库存总览"></section>
+        <div class="tools">
+          <label class="search"
+            ><span data-icon="search" data-size="17"></span>
+            <input type="search" id="query" placeholder="搜索姓名、地点或编号" aria-label="搜索" />
+          </label>
+          <select id="office" aria-label="筛选办公地点">
+            <option value="">全部地点</option>
+          </select>
+          <select id="category" aria-label="筛选奖品">
+            <option value="">全部奖品</option>
+          </select>
+          <select id="filter" aria-label="筛选状态"></select>
+          <button class="btn" id="shipping" title="按办公地点汇总当前筛选中的待发放奖品">导出待寄清单</button>
+          <button class="btn solid" id="export">
+            <span data-icon="download" data-size="17"></span>导出 CSV
+          </button>
+        </div>
+        <div id="dispatch" aria-live="polite"></div>
+        <div class="scroll">
+          <table>
+            <thead id="head"></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <footer>
+          <span id="total"></span>
+          <span id="signedIn"></span>
+        </footer>
+      </section>
+    </main>
+    <div id="toast" role="status"></div>
+    <dialog id="dialog"></dialog>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>

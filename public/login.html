@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>登录 · 双旦奇遇记</title>
+    <link rel="icon" href="art/snowpal.webp" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <main>
+      <div class="scene">
+        <img class="wordmark" src="art/title.webp" alt="双旦奇遇记" /><img
+          class="momo"
+          src="art/snowpal.webp"
+          alt="雪团"
+        />
+      </div>
+      <section class="sign">
+        <div class="year">✦　2026　·　2027　✦</div>
+        <h1 id="heading">欢迎来到雪夜小镇</h1>
+        <p id="explain">登录后，和雪团一起收集五枚印记</p>
+        <form id="login" method="post" action="/api/login">
+          <label for="name" id="nameLabel">玩家账号</label>
+          <input
+            id="name"
+            type="text"
+            autocomplete="username"
+            required
+            maxlength="80"
+            placeholder="请输入玩家账号"
+          />
+          <label for="password">密码</label>
+          <div class="secret">
+            <input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              maxlength="256"
+              placeholder="请输入登录密码"
+            />
+            <button id="see" type="button" aria-label="显示密码" aria-pressed="false">
+              <svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.8"
+              >
+                <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                <circle cx="12" cy="12" r="3.5" />
+                <path id="slash" d="m4 4 16 16" />
+              </svg>
+            </button>
+          </div>
+          <div class="error" role="alert"></div>
+          <button type="submit" class="primary" id="enter">登录并进入小镇</button>
+        </form>
+        <div class="foot" id="foot">首次登录请使用活动通知中的初始密码</div>
+      </section>
+    </main>
+    <script type="module" src="login.js"></script>
+  </body>
+</html>

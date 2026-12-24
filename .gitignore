@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+.env*
+*.sqlite*
+*.db*
+*.accounts.json
+*.pem
+*.key
+*.p12
+*.xlsx
+*.csv
+*.zip
+var/
+data/
+uploads/
+backups/

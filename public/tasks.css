@@ -1,0 +1,420 @@
+#progress {
+  position: absolute;
+  right: -12px;
+  top: -4px;
+  background: #173965;
+  color: #ffe899;
+  font: 750 12px/21px system-ui;
+  border: 1.5px solid #ffe6ac;
+  border-radius: 16px;
+  min-width: 43px;
+  padding: 0 5px;
+  box-shadow: 0 2px 5px #0c22576b;
+  -webkit-text-stroke: 0;
+  letter-spacing: 0;
+}
+#progress:empty {
+  display: none;
+}
+.text-link,
+.wall-tools button {
+  color: #93411f;
+  font-weight: 650;
+}
+.text-link {
+  margin: 20px auto 0;
+  font-size: 14px;
+}
+.wall-tools {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: #8a6645;
+  font-size: 12px;
+  text-align: left;
+}
+.wall-tools span:last-child {
+  white-space: nowrap;
+}
+#claimed {
+  font-size: 26px;
+  line-height: 1.2;
+  color: #db3827;
+}
+#wall {
+  margin: 18px -7px 0;
+  overflow: hidden;
+  min-height: 230px;
+  padding: 22px 0;
+  border-radius: 18px;
+  background:
+    linear-gradient(#1a326182, #08194359),
+    url(art/town.webp) 50% 32% / auto 175%;
+  display: grid;
+  align-content: center;
+  gap: 17px;
+}
+.silent {
+  color: white;
+  font-size: 14px;
+  text-shadow: 0 1px 4px #083058;
+}
+.stream {
+  display: flex;
+  width: max-content;
+  animation: drift var(--sec) linear infinite;
+  will-change: transform;
+}
+.stream > div {
+  display: flex;
+  justify-content: space-around;
+  min-width: 300px;
+}
+.stream span {
+  margin: 0 20px;
+  padding: 9px 15px;
+  border-radius: 25px;
+  border: 1px solid #fff8;
+  color: #fff3c2;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  background: #142a54d9;
+}
+.stream:nth-child(2) span {
+  background: #8e2e32e8;
+  color: #fff;
+}
+.stream:nth-child(3) span {
+  background: #0a5157df;
+  color: #dcfff1;
+}
+.paused .stream {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticket {
+  margin: 18px 0 12px;
+  padding: 15px;
+  background: linear-gradient(120deg, #17376b, #296ba1);
+  color: #eff9ff;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 8px, black 8.5px) left/51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 8px, black 8.5px) right/51% 100% no-repeat;
+}
+.ticket strong {
+  display: block;
+  color: #ffe488;
+  font-size: 25px;
+  letter-spacing: 2px;
+  margin: 5px 0;
+}
+.ticket small {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.lake #exercise button:not(.event button),
+.event {
+  background: #fffcf7;
+  border: 1.5px solid #e8cfac;
+  border-radius: 12px;
+  font-weight: 650;
+  min-height: 40px;
+}
+.history {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.history span {
+  font-size: 12px;
+  background: #fff;
+  padding: 7px 9px;
+  border-radius: 10px;
+  color: #824a2d;
+  margin-top: 12px;
+}
+dialog.lake {
+  width: min(480px, 94vw);
+  background: #f2faff;
+  max-height: 94dvh;
+}
+.lake .panel {
+  background: linear-gradient(#dff1ff, #f8fcff);
+  box-shadow: inset 0 0 0 2px #cfebff;
+  padding: 0 21px 24px;
+}
+.lake-head {
+  background:
+    linear-gradient(105deg, #142f64 10%, #134178dc 40%, #173a6960),
+    url(art/town.webp) 96% 81% / 125% auto;
+  color: white;
+  margin: 0 -21px 21px;
+  padding: 20px 24px 16px;
+  border-radius: 24px 24px 0 0;
+  font-size: 12px;
+  text-align: left;
+}
+.lake-head strong {
+  font-size: 17px;
+  margin: 6px 0 14px;
+  display: block;
+}
+.ice-progress {
+  display: flex;
+  gap: 6px;
+}
+.ice-progress i {
+  flex: 1;
+  border-radius: 5px;
+  background: #ffffff54;
+  height: 5px;
+}
+.ice-progress .lit {
+  background: #ffdb75;
+}
+.lake h2 {
+  font-size: 20px;
+  color: #153764;
+  letter-spacing: 0;
+}
+.lake p {
+  color: #526b8a;
+  font-size: 13px;
+  margin-top: 6px;
+}
+#exercise {
+  margin-top: 18px;
+  color: #223d68;
+}
+.answers,
+.sorting,
+.pair,
+.pair > div {
+  display: grid;
+  gap: 10px;
+}
+.answers {
+  grid-template-columns: 1fr 1fr;
+}
+.lake #exercise button:not(.event button),
+.event {
+  border-color: #c5d9eb;
+  background: white;
+  position: relative;
+  min-height: 58px;
+  box-shadow: 0 2px 3px #2346690a;
+}
+.lake #exercise button:not(.event button)[aria-pressed='true'],
+.event.dragging {
+  background: #e0f5ff;
+  border-color: #3284c5;
+  box-shadow: inset 0 0 0 1px #3284c5;
+  color: #165799;
+}
+.answers button > svg:last-child:not(:first-child)[width],
+.answers button > svg[width],
+.pair button svg {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  color: #1673b2;
+}
+.momo button {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+.momo b {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-size: 13px;
+}
+.momo img,
+.momo button > svg:not([width]) {
+  width: 82%;
+  height: min(18dvh, 144px);
+  object-fit: contain;
+}
+.event {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  text-align: left;
+  font-size: 14px;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  padding: 4px 6px 4px 10px;
+}
+.event span {
+  flex: 1;
+}
+.event button {
+  padding: 8px;
+  border-radius: 10px;
+  background: #eff6fc;
+}
+.event button:first-of-type svg {
+  transform: rotate(-90deg);
+}
+.event button:last-child svg {
+  transform: rotate(90deg);
+}
+.event button:disabled {
+  opacity: 0.25;
+}
+.event.dragging {
+  z-index: 3;
+  cursor: grabbing;
+}
+.event.slot {
+  background: #b6e4fd;
+}
+.event b,
+.pair b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #215581;
+  color: white;
+  font-size: 12px;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  margin-right: 4px;
+}
+.pair {
+  grid-template-columns: 38% 1fr;
+  gap: 8px;
+}
+.pair > div {
+  grid-template-rows: repeat(4, 1fr);
+}
+.pair button {
+  font-size: 14px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  padding: 7px;
+  gap: 3px;
+}
+.pair .blank {
+  color: #5a7c9d;
+  background: #eaf1f8;
+}
+.lake .secondary {
+  background: #daebf7;
+  color: #2e527c;
+}
+.lake .actions button {
+  padding-inline: 6px;
+  font-size: 15px;
+}
+.primary:disabled {
+  cursor: default;
+  filter: grayscale(0.45);
+}
+@media (max-width: 480px) {
+  .lake .panel {
+    padding-inline: 13px;
+  }
+  .lake-head {
+    margin-inline: -13px;
+  }
+  .lake h2 {
+    font-size: 18px;
+  }
+  .event,
+  .pair button {
+    font-size: 13px;
+  }
+  .event button {
+    padding: 7px;
+  }
+  .pair button {
+    padding: 4px;
+    gap: 0;
+  }
+  .pair b {
+    width: 19px;
+    height: 19px;
+  }
+  #progress {
+    right: -6px;
+    top: -7px;
+    font-size: 11px;
+    line-height: 19px;
+    min-width: 36px;
+  }
+}
+@media (max-height: 740px) {
+  .lake-head {
+    padding-block: 12px;
+    margin-bottom: 12px;
+  }
+  .lake-head strong {
+    margin: 3px 0 8px;
+  }
+  .sorting,
+  .pair > div {
+    gap: 6px;
+  }
+  .lake #exercise button:not(.event button),
+  .event {
+    min-height: 48px;
+  }
+  #exercise {
+    margin-top: 9px;
+  }
+  .lake .actions button {
+    margin-top: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #wall {
+    overflow: auto;
+  }
+  .stream,
+  .stream > div {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .stream span {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .stream [aria-hidden='true'],
+  #pause {
+    display: none;
+  }
+}
+.momo button > svg:not([width]) {
+  filter: blur(0.32px);
+}
+@media (min-resolution: 2dppx) {
+  .momo button > svg:not([width]) {
+    filter: none;
+  }
+}
+@media (max-width: 360px) {
+  .pair button svg {
+    display: none;
+  }
+  .pair button {
+    font-size: 12px;
+  }
+}
